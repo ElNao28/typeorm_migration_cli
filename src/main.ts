@@ -1,4 +1,4 @@
-import { CliApp } from "./presentation/index.js";
+import { CliApp } from "./presentation/cli-app.js";
 
 (() => {
   main();
