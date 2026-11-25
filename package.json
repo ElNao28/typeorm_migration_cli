@@ -22,11 +22,15 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "@types/yargs": "^17.0.35",
     "rimraf": "^6.1.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "bin": {
     "typeorm-migration": "dist/main.js"
+  },
+  "dependencies": {
+    "yargs": "^18.2.0"
   }
 }
