@@ -2,10 +2,10 @@
   "name": "typeOrm-migration-cli",
   "version": "1.0.0",
   "description": "TypeOrm migrations cli",
-  "main": "dist/app.js",
+  "main": "dist/main.js",
   "scripts": {
-    "start": "node dist/app.js",
-    "dev": "tsx watch src/app.ts",
+    "start": "node dist/main.js",
+    "dev": "tsx watch src/main.ts",
     "build": "rimraf ./dist && tsc"
   },
   "keywords": [],
@@ -25,5 +25,8 @@
     "rimraf": "^6.1.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "bin": {
+    "typeorm-migration": "dist/main.js"
   }
 }
