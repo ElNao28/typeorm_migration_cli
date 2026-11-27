@@ -15,6 +15,11 @@ export class GenerateConfigurationFile implements GenerateConfigurationFileUseCa
 
     const destinationDirectory = join(cwd(), "typeorm-migration.config.json");
 
+    if (this.fileSystemRepository.findFile(destinationDirectory)) {
+      console.log("Configuration file already exists!");
+      return;
+    }
+
     await this.fileSystemRepository.writeFile(
       destinationDirectory,
       JSON.stringify(template, null, 2),
