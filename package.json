@@ -1,5 +1,5 @@
 {
-  "name": "typeOrm-migration-cli",
+  "name": "typeorm-migration-cli",
   "version": "1.0.0",
   "description": "TypeOrm migrations cli",
   "main": "dist/main.js",
