@@ -1,10 +1,10 @@
 interface GenerateMigrationUseCase {
-  execute: () => void;
+  execute: (name: string) => void;
 }
 
 export class GenerateMigration implements GenerateMigrationUseCase {
   constructor() {}
-  public execute = () => {
-    console.log("Migration generated!");
+  public execute = (name: string) => {
+    console.log(`Migration generated! ${name}`);
   };
 }
