@@ -7,8 +7,8 @@ export class FileSystemRepositoryImpl extends FileSystemRepository {
     return readFile(path);
   }
 
-  public async writeFile(path: string, data: Buffer): Promise<void> {
-    await writeFile(path, data);
+  public async writeFile(path: string, data: string | Buffer): Promise<void> {
+    await writeFile(path, data, { flag: "wx" });
   }
 
   public findFile(path: string): boolean {

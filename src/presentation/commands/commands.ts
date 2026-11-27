@@ -6,6 +6,7 @@ import {
   RunMigration,
 } from "../../application/index.js";
 import type { ValidCommands } from "../../config/index.js";
+import { FileSystemRepositoryImpl } from "../../infrastructure/index.js";
 
 export class Commands {
   public static async execute(command: ValidCommands, name: string) {
@@ -27,7 +28,10 @@ export class Commands {
         revertMigration.execute();
         break;
       case "init":
-        const generateConfigurationFile = new GenerateConfigurationFile();
+        const fileSystemRepository = new FileSystemRepositoryImpl();
+        const generateConfigurationFile = new GenerateConfigurationFile(
+          fileSystemRepository,
+        );
         await generateConfigurationFile.execute();
         break;
     }
