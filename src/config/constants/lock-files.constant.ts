@@ -1,6 +1,8 @@
+export type PackageManager = "npm" | "pnpm" | "yarn";
+
 interface LockFile {
   file: string;
-  manager: "npm" | "pnpm" | "yarn";
+  manager: PackageManager;
 }
 export const LOCK_FILES: LockFile[] = [
   { file: "pnpm-lock.yaml", manager: "pnpm" },
