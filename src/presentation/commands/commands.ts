@@ -1,5 +1,6 @@
 import {
   CreateMigration,
+  GenerateConfigurationFile,
   GenerateMigration,
   RevertMigration,
   RunMigration,
@@ -7,7 +8,7 @@ import {
 import type { ValidCommands } from "../../config/index.js";
 
 export class Commands {
-  public static execute(command: ValidCommands, name: string) {
+  public static async execute(command: ValidCommands, name: string) {
     switch (command) {
       case "generate":
         const generateMigration = new GenerateMigration();
@@ -24,6 +25,10 @@ export class Commands {
       case "revert":
         const revertMigration = new RevertMigration();
         revertMigration.execute();
+        break;
+      case "init":
+        const generateConfigurationFile = new GenerateConfigurationFile();
+        await generateConfigurationFile.execute();
         break;
     }
   }

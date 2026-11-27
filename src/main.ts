@@ -1,9 +1,9 @@
 import { CliApp } from "./presentation/cli-app.js";
 
-(() => {
-  main();
+(async () => {
+  await main();
 })();
 
-function main() {
-  CliApp.run();
+async function main() {
+  await CliApp.run();
 }

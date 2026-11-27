@@ -6,5 +6,6 @@ export const yarg = yargs(hideBin(process.argv))
   .command("create <name>", "Create a empty migration")
   .command("run", "Run all pending migrations")
   .command("revert", "Revert the last migration executed")
+  .command("init", "Create configuration file typeorm-migration.config.json")
   .help()
   .parseSync();

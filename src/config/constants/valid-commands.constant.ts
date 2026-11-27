@@ -3,4 +3,5 @@ export enum ValidCommands {
   CREATE = "create",
   RUN = "run",
   REVERT = "revert",
+  INIT = "init",
 }
