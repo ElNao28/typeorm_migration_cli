@@ -11,6 +11,7 @@ export class GenerateConfigurationFile implements GenerateConfigurationFileUseCa
   public async execute(): Promise<void> {
     const template = {
       datasource: "database/postgres.datasource.ts",
+      migrationsPath: "database/migrations",
     };
 
     const destinationDirectory = join(cwd(), "typeorm-migration.config.json");
