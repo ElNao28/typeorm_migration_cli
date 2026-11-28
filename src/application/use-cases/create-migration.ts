@@ -1,10 +1,12 @@
+import type { TypeormEngine } from "../../infrastructure/index.js";
+
 interface CreateMigrationUseCase {
   execute: (name: string) => void;
 }
 
 export class CreateMigration implements CreateMigrationUseCase {
-  constructor() {}
+  constructor(private readonly typeormEngine: TypeormEngine) {}
   public execute = (name: string) => {
-    console.log(`Migration created! ${name}`);
+    this.typeormEngine.create(name);
   };
 }
