@@ -24,7 +24,12 @@ export class ConfigurationRepositoryImpl extends ConfigurationRepository {
 
     if (!success) throw Error("Configuration file invalid");
 
-    return data;
+    const [datasource, migrationsPath] = [
+      join(cwd(), data.datasource),
+      join(cwd(), data.migrationsPath),
+    ];
+
+    return { datasource, migrationsPath };
   }
 
   public findPackageManager(): PackageManager {
