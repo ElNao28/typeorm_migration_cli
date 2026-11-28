@@ -1,7 +1,7 @@
 {
   "name": "typeorm-migration-cli",
   "version": "1.0.0",
-  "description": "TypeOrm migrations cli",
+  "description": "Typeorm migrations cli",
   "main": "dist/main.js",
   "scripts": {
     "start": "node dist/main.js",
