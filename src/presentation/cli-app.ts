@@ -1,6 +1,6 @@
-import { yarg } from "../config/index.js";
 import { CommandsSchema } from "../domain/index.js";
 import { Commands } from "./commands/commands.js";
+import { yarg } from "./commands/config/command-yargs.config.js";
 
 export class CliApp {
   static async run() {
