@@ -7,50 +7,33 @@ import {
 } from "../../application/index.js";
 import type { ValidCommands } from "../../config/index.js";
 import {
-  CommandExecutor,
-  ConfigurationRepositoryImpl,
   FileSystemRepositoryImpl,
-  TypeormEngine,
+  TypeormEngineFactory,
 } from "../../infrastructure/index.js";
 
 export class Commands {
-  private static async createTypeormEngine(): Promise<TypeormEngine> {
-    const configurationRepository = new ConfigurationRepositoryImpl();
-    const { datasource, migrationsPath } =
-      await configurationRepository.findConfiguration();
-    const packageManager = configurationRepository.findPackageManager();
-    const commandExecutor = new CommandExecutor();
-
-    return new TypeormEngine({
-      dataSourcePath: datasource,
-      migrationsPath,
-      packageManager,
-      execFunction: commandExecutor.executeTypeormMigration,
-    });
-  }
-
   public static async execute(command: ValidCommands, name: string) {
     switch (command) {
       case "create": {
-        const typeormEngine = await this.createTypeormEngine();
+        const typeormEngine = await TypeormEngineFactory.create();
         const createMigration = new CreateMigration(typeormEngine);
         createMigration.execute(name);
         break;
       }
       case "generate": {
-        const typeormEngine = await this.createTypeormEngine();
+        const typeormEngine = await TypeormEngineFactory.create();
         const generateMigration = new GenerateMigration(typeormEngine);
         generateMigration.execute(name);
         break;
       }
       case "run": {
-        const typeormEngine = await this.createTypeormEngine();
+        const typeormEngine = await TypeormEngineFactory.create();
         const runMigration = new RunMigration(typeormEngine);
         runMigration.execute();
         break;
       }
       case "revert": {
-        const typeormEngine = await this.createTypeormEngine();
+        const typeormEngine = await TypeormEngineFactory.create();
         const revertMigration = new RevertMigration(typeormEngine);
         revertMigration.execute();
         break;
