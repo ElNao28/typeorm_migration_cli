@@ -1,6 +1,7 @@
-import { yarg } from "../config/index.js";
 import { CommandsSchema } from "../domain/index.js";
 import { Commands } from "./commands/commands.js";
+import { yarg } from "./commands/config/command-yargs.config.js";
+import { InteractiveMenu } from "./interactive-menu/interactive-menu.js";
 
 export class CliApp {
   static async run() {
@@ -9,8 +10,10 @@ export class CliApp {
 
     if (!success) throw new Error("Command invalid");
 
-    if (_.length > 0) {
-      await Commands.execute(data[0]!, name as string);
+    if (_.length === 0) {
+      InteractiveMenu.execute();
+      return;
     }
+    await Commands.execute(data[0]!, name as string);
   }
 }

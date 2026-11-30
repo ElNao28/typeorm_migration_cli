@@ -5,7 +5,7 @@
   "main": "dist/main.js",
   "scripts": {
     "start": "node dist/main.js",
-    "dev": "tsx watch src/main.ts",
+    "dev": "pnpm run build && pnpm run start",
     "build": "rimraf ./dist && tsc"
   },
   "keywords": [],
@@ -31,6 +31,7 @@
     "typeorm-migration": "dist/main.js"
   },
   "dependencies": {
+    "@inquirer/prompts": "^8.8.1",
     "yargs": "^18.2.0",
     "zod": "^4.6.7"
   }
