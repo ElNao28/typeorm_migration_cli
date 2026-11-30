@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { CliApp } from "./presentation/cli-app.js";
 
 (async () => {

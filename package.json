@@ -1,15 +1,20 @@
 {
   "name": "typeorm-migration-cli",
-  "version": "1.0.0",
-  "description": "Typeorm migrations cli",
+  "version": "0.1.0",
+  "description": "A CLI tool to manage TypeORM migrations",
   "main": "dist/main.js",
   "scripts": {
     "start": "node dist/main.js",
     "dev": "pnpm run build && pnpm run start",
     "build": "rimraf ./dist && tsc"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "typeorm",
+    "migrations",
+    "cli",
+    "database"
+  ],
+  "author": "ElNao",
   "license": "MIT",
   "devEngines": {
     "packageManager": {
@@ -34,5 +39,10 @@
     "@inquirer/prompts": "^8.8.1",
     "yargs": "^18.2.0",
     "zod": "^4.6.7"
-  }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
 }
