@@ -11,28 +11,44 @@ A simple CLI tool to manage TypeORM migrations.
 - Interactive menu powered by Inquirer.
 - Direct command execution.
 
-## Installation
+## Requirements
+
+- Node.js 22 or higher.
+- TypeORM installed in your project.
+- TypeScript 6.x.
+
+> **Important:** TypeScript 7 is currently not supported when using `ts-node@10.9.2`. Use TypeScript 6 to avoid compatibility issues.
+
+If you don't have TypeScript installed, you can install it with:
 
 ```bash
-pnpm install
+pnpm add -D typescript@^6.0.3
+```
+
+## Installation
+
+Install the CLI as a development dependency:
+
+```bash
+pnpm add -D typeorm-migration-cli
 ```
 
 ## Usage
 
-Start the CLI without arguments to open the interactive menu:
+Run the CLI without arguments to open the interactive menu:
 
 ```bash
-pnpm run migration
+pnpm exec typeorm-migration
 ```
 
-You can also execute operations directly using commands:
+You can also execute operations directly using commands.
 
 ### Create a migration
 
 Creates an empty migration file.
 
 ```bash
-pnpm run migration create MigrationName
+pnpm exec typeorm-migration create MigrationName
 ```
 
 ### Generate a migration
@@ -40,7 +56,7 @@ pnpm run migration create MigrationName
 Generates a migration based on changes detected in your entities.
 
 ```bash
-pnpm run migration generate MigrationName
+pnpm exec typeorm-migration generate MigrationName
 ```
 
 ### Run migrations
@@ -48,7 +64,7 @@ pnpm run migration generate MigrationName
 Executes all pending migrations.
 
 ```bash
-pnpm run migration run
+pnpm exec typeorm-migration run
 ```
 
 ### Revert migration
@@ -56,7 +72,7 @@ pnpm run migration run
 Reverts the last executed migration.
 
 ```bash
-pnpm run migration revert
+pnpm exec typeorm-migration revert
 ```
 
 ### Initialize configuration
@@ -64,7 +80,7 @@ pnpm run migration revert
 Creates the configuration file.
 
 ```bash
-pnpm run migration init
+pnpm exec typeorm-migration init
 ```
 
 ## Configuration
@@ -72,7 +88,7 @@ pnpm run migration init
 Before using the migration commands, initialize the configuration:
 
 ```bash
-pnpm run migration init
+pnpm exec typeorm-migration init
 ```
 
 This generates a `typeorm-migration.config.json` file.
