@@ -1,6 +1,6 @@
 {
   "name": "typeorm-migration-cli",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A CLI tool to manage TypeORM migrations",
   "main": "dist/main.js",
   "scripts": {
@@ -41,7 +41,6 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^8.8.1",
-    "ts-node": "^10.9.2",
     "yargs": "^18.2.0",
     "zod": "^4.6.7"
   },

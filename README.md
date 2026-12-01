@@ -16,18 +16,19 @@ A simple CLI tool to manage TypeORM migrations.
 - Node.js 22 or higher.
 - TypeORM installed in your project.
 - TypeScript 6.x.
+- ts-node 10.9.2 or higher.
 
-> **Important:** TypeScript 7 is currently not supported when using `ts-node@10.9.2`. Use TypeScript 6 to avoid compatibility issues.
-
-If you don't have TypeScript installed, you can install it with:
-
-```bash
-pnpm add -D typescript@^6.0.3
-```
+> **Important:** TypeScript 7 is currently not supported with `ts-node@10.9.2`. Use TypeScript 6 to avoid compatibility issues.
 
 ## Installation
 
-Install the CLI as a development dependency:
+Install the required dependencies in your project:
+
+```bash
+pnpm add -D typescript@^6.0.2 ts-node
+```
+
+Then install the CLI as a development dependency:
 
 ```bash
 pnpm add -D typeorm-migration-cli
